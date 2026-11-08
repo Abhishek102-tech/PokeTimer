@@ -91,3 +91,26 @@ header{
     font-size: 0.7rem;
     cursor: pointer;
 }
+
+.removeAll {
+    margin-left: 80px;
+    padding: 2px 10px;
+    background-color: #98E8DE;
+    color: #250F35;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.7rem;
+    cursor: pointer;
+}
+
+.remove{
+    padding: 2px 5px;
+    background-color: #98E8DE;
+    color: #250F35;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.7rem;
+    cursor: pointer;
+}

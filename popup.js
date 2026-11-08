@@ -30,7 +30,7 @@ if (timestampButton) {
     const timeStampTitle = window.prompt('Enter a title for the timestamp:','timeStamp');
     if (timeStampTitle) {
       const now = new Date();
-      const stamp = `${now.toLocaleTimeString('en-GB', { hour12: false })} - ${timeStampTitle}`;
+      const stamp = `${now.toLocaleTimeString('en-GB', { hour12: false })} - ${timeStampTitle}  <span class="material-symbols-outlined remove">remove</span>`;
       const timeStamps = JSON.parse(localStorage.getItem('timeStamps') || '[]');
       timeStamps.push(stamp);
       localStorage.setItem('timeStamps', JSON.stringify(timeStamps));
@@ -49,3 +49,31 @@ if (backButton) {
     window.location.href = 'popup.html';
   });
 }
+
+const removeAllButton = document.querySelector('.removeAll');
+if (removeAllButton) {
+  removeAllButton.addEventListener('click', () => {
+    if (confirm('Are you sure you want to remove all timestamps?')) {
+      localStorage.removeItem('timeStamps');
+      if (timeStampsHolder) {
+        timeStampsHolder.innerHTML = '';
+      }
+    }
+  });
+}
+
+const removeButtons = document.querySelectorAll('.remove');
+removeButtons.forEach((button) => {
+  button.addEventListener('click', (event) => {
+    const timestampElement = event.target.closest('.timestamp');
+    if (timestampElement) {
+      const timeStamps = JSON.parse(localStorage.getItem('timeStamps') || '[]');
+      const index = Array.from(timeStampsHolder.children).indexOf(timestampElement);
+      if (index > -1) {
+        timeStamps.splice(index, 1);  
+      localStorage.setItem('timeStamps', JSON.stringify(timeStamps));
+      timestampElement.remove();
+      }
+    }
+  });
+});
