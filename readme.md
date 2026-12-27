@@ -69,5 +69,4 @@ other browsers are not currently supported or tested.
 
 ## License
 
-No license has been specified yet. Add a `LICENSE` file before granting
-permission for others to reuse or redistribute this project.
+No license has been specified yet.
