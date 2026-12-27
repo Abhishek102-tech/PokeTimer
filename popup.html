@@ -3,32 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Poke timer</title>
+    <title>Poke Timer</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
 </head>
-<body>
-    <div class="page">
-        <div class="left"></div>
-    <div class="right">
-        <img src="./resources/gengar_wave.png" alt="Gengar" id="gengarWave">
-        <div class="timer">
-        <h1>Poke timer</h1>
-        <div class="time">00:00:00</div>
-        </div>
-        <div class="btns">
-        <button class="timestamp-addr" title="Add TimeStamp"><span class="material-symbols-outlined">
-save_clock
-</span></button>
-        <button class="timestamp-btn" title="View TimeStamps"><a href="timeStamps.html"><span class="material-symbols-outlined">
-event_note
-</span></a></button>
-        <button class="alarm-addr" title="Add Alarm"><span class="material-symbols-outlined">
-alarm_add
-</span></button>
-        </div>
-    </div>
-    </div>
+<body class="popup-page">
+    <main class="dashboard">
+        <aside class="hero" aria-label="Gengar artwork">
+            <span class="hero-caption">GENGAR · GHOST TYPE</span>
+        </aside>
+        <section class="content">
+            <header class="brand">
+                <span class="ghost-mark" aria-hidden="true"></span>
+                <div>
+                    <p class="eyebrow">GENGAR'S NIGHT WATCH</p>
+                    <h1>Poke Timer</h1>
+                </div>
+            </header>
+
+            <section class="usage-card" aria-label="Website usage today">
+                <p class="card-label">TIME SPENT TODAY</p>
+                <div class="time" role="timer" aria-label="Time spent on this website today">00:00:00</div>
+                <div class="site" role="status" aria-live="polite">Checking the current website…</div>
+                <button type="button" class="allow-tracking" id="allow-tracking">Enable website tracking</button>
+            </section>
+
+            <p class="section-label">GHOSTLY SHORTCUTS</p>
+            <nav class="actions" aria-label="Quick actions">
+                <button type="button" class="action-button" id="timestamp-addr">
+                    <span class="action-icon" aria-hidden="true">✚</span>
+                    <span>Save a moment</span>
+                </button>
+                <button type="button" class="action-button" id="view-timestamps">
+                    <span class="action-icon" aria-hidden="true">▤</span>
+                    <span>Your log</span>
+                </button>
+                <button type="button" class="action-button" id="reminder-addr">
+                    <span class="action-icon" aria-hidden="true">◷</span>
+                    <span>Set a reminder</span>
+                </button>
+            </nav>
+            <p class="action-status" id="action-status" role="status" aria-live="polite"></p>
+            <div class="gengar-peek" aria-hidden="true">
+                <img src="./resources/gengar_wave.png" alt="">
+            </div>
+        </section>
+    </main>
+
+    <dialog class="app-dialog" id="timestamp-dialog" aria-labelledby="timestamp-dialog-title">
+        <form id="timestamp-form">
+            <h2 id="timestamp-dialog-title">Add a timestamp</h2>
+            <p>Save a moment to come back to later.</p>
+            <label for="timestamp-title">What are you doing?</label>
+            <input id="timestamp-title" name="title" type="text" maxlength="80" placeholder="e.g. Starting a new task" required>
+            <div class="dialog-actions">
+                <button type="button" class="secondary-button" data-close-dialog>Cancel</button>
+                <button type="submit" class="primary-button">Save stamp</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="app-dialog" id="reminder-dialog" aria-labelledby="reminder-dialog-title">
+        <form id="reminder-form">
+            <h2 id="reminder-dialog-title">Take a little break</h2>
+            <p>Choose when Poke Timer should remind you.</p>
+            <label for="reminder-minutes">Remind me in (minutes)</label>
+            <input id="reminder-minutes" name="minutes" type="number" min="1" max="1440" step="1" value="30" required>
+            <p class="dialog-error" id="reminder-error" role="alert"></p>
+            <div class="dialog-actions">
+                <button type="button" class="secondary-button" data-close-dialog>Cancel</button>
+                <button type="submit" class="primary-button">Set reminder</button>
+            </div>
+        </form>
+    </dialog>
     <script src="popup.js"></script>
 </body>
 </html>

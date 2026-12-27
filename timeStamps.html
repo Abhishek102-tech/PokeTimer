@@ -3,23 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TemStamps - PokeTimer</title>
+    <title>Trainer Log - Poke Timer</title>
     <link rel="stylesheet" href="timeStamps.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
 </head>
-<body>
-    <header>
-    <div class="backbtn" title="Back"><span class="material-symbols-outlined">
-arrow_back
-</span></div>
-    <h1>Time Stamps</h1>
-    <div class="removeAll" title="Remove All"><span class="material-symbols-outlined">
-playlist_remove
-</span></div>
-    </header>
-    <div class="timestamps">
+<body class="timestamps-page">
+    <main class="timestamps-shell">
+        <header class="page-header">
+            <button type="button" class="back-button" aria-label="Back to timer" title="Back to timer">←</button>
+            <div class="page-title">
+                <p class="eyebrow">AFTER-DARK NOTES</p>
+                <h1>Your log</h1>
+            </div>
+            <div class="header-actions">
+                <button type="button" class="add-button" id="timestamp-addr">+ Add</button>
+                <button type="button" class="clear-button" id="remove-all" title="Remove all timestamps">Clear all</button>
+            </div>
+        </header>
+        <p class="list-hint">Small moments, kept in the shadows.</p>
+        <p class="action-status" id="action-status" role="status" aria-live="polite"></p>
+        <section class="timestamps" aria-label="Saved timestamps" aria-live="polite"></section>
+    </main>
 
-    </div>
+    <dialog class="app-dialog" id="timestamp-dialog" aria-labelledby="timestamp-dialog-title">
+        <form id="timestamp-form">
+            <h2 id="timestamp-dialog-title">Add a timestamp</h2>
+            <p>Save a moment to come back to later.</p>
+            <label for="timestamp-title">What are you doing?</label>
+            <input id="timestamp-title" name="title" type="text" maxlength="80" placeholder="e.g. Starting a new task" required>
+            <div class="dialog-actions">
+                <button type="button" class="secondary-button" data-close-dialog>Cancel</button>
+                <button type="submit" class="primary-button">Save stamp</button>
+            </div>
+        </form>
+    </dialog>
     <script src="popup.js"></script>
 </body>
 </html>

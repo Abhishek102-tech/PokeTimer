@@ -4,7 +4,18 @@
   "version": "1.0",
   "description": "Browser Extension to count the time spent on a website.",
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_title": "Poke Timer - check today's website time"
   },
-  "permissions": []
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "alarms",
+    "notifications",
+    "storage"
+  ],
+  "optional_permissions": [
+    "tabs"
+  ]
 }
