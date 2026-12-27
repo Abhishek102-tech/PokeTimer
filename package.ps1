@@ -36,7 +36,7 @@ $packageFiles = @(
     'style.css',
     'timeStamps.html',
     'timeStamps.css',
-    'INSTALL.txt'
+    'readme.md'
 )
 
 foreach ($file in $packageFiles) {
@@ -78,4 +78,4 @@ finally {
 }
 
 Write-Output "Created extension package: $OutputPath"
-Write-Output 'Extract the ZIP, then follow INSTALL.txt to load it in Chrome or Edge.'
+Write-Output 'Extract the ZIP, then follow readme.md to load it in Chrome or Edge.'
